@@ -1,0 +1,13 @@
+# Keep the build context to source only.
+node_modules
+uploads
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+*.log
+.git
+.gitignore
+Dockerfile
+.dockerignore
+README.md
