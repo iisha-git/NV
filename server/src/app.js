@@ -7,11 +7,17 @@ import dossierRoutes from './routes/dossierRoute.js';
 const app = express();
 
 
+// Browser origins allowed through CORS. Defaults to the deployed Vercel
+// frontend; set CORS_ORIGINS (comma separated) to add local development, e.g.
+// CORS_ORIGINS=http://localhost:5173,https://laww-flame.vercel.app
+const allowedOrigins = (process.env.CORS_ORIGINS || "https://laww-flame.vercel.app")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 app.use(
   cors({
-    origin: [
-      "https://laww-flame.vercel.app",
-    ],
+    origin: allowedOrigins,
     credentials: true,
   })
 );
